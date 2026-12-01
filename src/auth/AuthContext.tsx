@@ -5,6 +5,7 @@ import { wipeAll } from "../walk/store";
 import { registerForPush, unregisterPush } from "../lib/push";
 import * as Notifications from "expo-notifications";
 import { stopUpdates } from "../walk/controller";
+import { clearCommunity } from "../community/useCommunity";
 
 /**
  * Who is signed in, and their Walker record.
@@ -117,6 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await stopUpdates().catch(() => {}); // never keep GPS running for a signed-out user
     Notifications.dismissAllNotificationsAsync().catch(() => {});
     await clearSession();
+    clearCommunity();
     try {
       wipeAll();
     } catch {
@@ -127,6 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const expireSession = useCallback(async () => {
     await clearSession();
+    clearCommunity();
     setState({ status: "signed_out" });
   }, []);
 
