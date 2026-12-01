@@ -9,7 +9,7 @@ import { curve, tap } from "../../components/motion";
 import { flushPending, reattachIfWalking } from "../../walk/controller";
 import { pruneFinished } from "../../walk/store";
 
-type IconName = "today" | "walk" | "backers" | "hero";
+type IconName = "today" | "walk" | "muster" | "backers" | "hero";
 
 /** One drawn family at one weight (1.8). A filled variant marks the active tab. */
 function Icon({ name, color, active }: { name: IconName; color: ColorValue; active: boolean }) {
@@ -31,6 +31,13 @@ function Icon({ name, color, active }: { name: IconName; color: ColorValue; acti
           <Path d="M16.5 9.5c1.4 0 2.3 1 2.7 2.4.3 1.2.2 2.7-.5 4.1l.3 2.6c.3.9-.1 1.8-1 2.1-.8.3-1.8-.1-2-1.1l-.2-2.5c-1.2-.7-1.8-2.2-1.8-3.9 0-2 .9-3.7 2.5-3.7z" fill={fill} />
         </>
       )}
+      {name === "muster" && (
+        // Two speech bubbles: the community talking.
+        <>
+          <Path d="M4 5.5h10a1.5 1.5 0 011.5 1.5v6A1.5 1.5 0 0114 14.5H8.5L5 17.5v-3H4A1.5 1.5 0 012.5 13V7A1.5 1.5 0 014 5.5z" fill={fill} />
+          <Path d="M18 9.5h2A1.5 1.5 0 0121.5 11v6a1.5 1.5 0 01-1.5 1.5h-1v3l-3.5-3H11" />
+        </>
+      )}
       {name === "backers" && (
         <>
           <Circle cx={9} cy={8.5} r={3.3} />
@@ -46,6 +53,7 @@ function Icon({ name, color, active }: { name: IconName; color: ColorValue; acti
 const TABS: { name: string; title: string; icon: IconName }[] = [
   { name: "index", title: "Today", icon: "today" },
   { name: "walk", title: "Walk", icon: "walk" },
+  { name: "muster", title: "Muster", icon: "muster" },
   { name: "backers", title: "Backers", icon: "backers" },
   { name: "hero", title: "Hero", icon: "hero" },
 ];
