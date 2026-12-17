@@ -111,14 +111,14 @@ export default function Today() {
       ],
     );
   const paceLine = done
-    ? completed ? "Walk complete. Thank you." : "Press Complete My 15 Miles below."
+    ? completed ? "Walk complete. Thank you." : "Press Complete My 3 Miles below."
     : `${left.toFixed(1)} miles to go · at your own pace`;
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.pad} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
         <Header
-          eyebrow={activity.dormant ? "Account dormant" : done && completed ? "Walk complete" : done ? "15 miles walked" : n > 1 ? `Your ${ordinal(n)} walk` : "Your walk"}
+          eyebrow={activity.dormant ? "Account dormant" : done && completed ? "Walk complete" : done ? "3 miles walked" : n > 1 ? `Your ${ordinal(n)} walk` : "Your walk"}
           title="Today"
           right={<Avatar name={initials(walker.name)} photo={walker.photo_url} onPress={() => router.push("/profile")} />}
         />
@@ -149,7 +149,7 @@ export default function Today() {
         <Rise index={1}>
         <View style={styles.ledgerHead}>
           <Text style={styles.ledgerLabel}>Mile ledger</Text>
-          <Text style={styles.ledgerRight}>{done ? "All 15 miles" : `Mile ${nextMile} · ${pctOfMile}%`}</Text>
+          <Text style={styles.ledgerRight}>{done ? "All 3 miles" : `Mile ${nextMile} · ${pctOfMile}%`}</Text>
         </View>
         <MileLedger miles={miles} goal={goal} />
         </Rise>

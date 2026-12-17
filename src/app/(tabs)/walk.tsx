@@ -288,7 +288,7 @@ export default function WalkScreen() {
                   )}
                   <HoldToFinish busy={busy === "finish"} onDone={doFinish} onTap={() => setHoldHint(true)} />
                 </View>
-                {holdHint && <Text style={styles.hint}>Press and hold to end today’s walk and save its miles. Nobody is charged until you press Complete My 15 Miles on Today.</Text>}
+                {holdHint && <Text style={styles.hint}>Press and hold to end today’s walk and save its miles. Nobody is charged until you press Complete My 3 Miles on Today.</Text>}
               </>
             )}
 

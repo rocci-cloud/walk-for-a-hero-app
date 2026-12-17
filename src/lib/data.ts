@@ -212,7 +212,7 @@ export function pledgeSummary(backers: Backer[], miles: number, gifts: Gift[] = 
   };
 }
 
-export const PROJECTION_NOTE = "Every pledge is made by card. Backers are charged automatically when you press Complete My 15 Miles. You never handle money.";
+export const PROJECTION_NOTE = "Every pledge is made by card. Backers are charged automatically when you press Complete My 3 Miles. You never handle money.";
 
 /* ── Links (same URLs the website uses) ─────────────────────────────── */
 
@@ -231,12 +231,12 @@ export function inviteTemplates(heroName: string, link: string) {
     {
       id: "direct",
       label: "Direct ask",
-      text: `I need your help. I'm walking 15 miles with Walk For A Hero${heroLine} — every mile funds an exoskeleton that lets a paralyzed veteran stand and walk again. Would you back me at $1–$5 a mile? Pledge by card here, and you're only charged when I complete all 15 miles: ${link}`,
+      text: `I need your help. I'm walking 3 miles with Walk For A Hero${heroLine} — every mile funds an exoskeleton that lets a paralyzed veteran stand and walk again. Would you back me at $1–$5 a mile? Pledge by card here, and you're only charged when I complete all 3 miles: ${link}`,
     },
     {
       id: "casual",
       label: "Casual",
-      text: `Hey! I'm walking 15 miles${heroLine} to help fund a life-changing exoskeleton for a paralyzed veteran. Would you back me a few bucks a mile? Pledge by card here, and you're only charged when I finish all 15: ${link}`,
+      text: `Hey! I'm walking 3 miles${heroLine} to help fund a life-changing exoskeleton for a paralyzed veteran. Would you back me a few bucks a mile? Pledge by card here, and you're only charged when I finish all 3: ${link}`,
     },
     {
       id: "milestone",

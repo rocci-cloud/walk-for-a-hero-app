@@ -17,6 +17,7 @@ import { useWalkerData } from "../auth/WalkerData";
 import { completedWalks, heroFullName, initials, lifetimeMiles, money, walkNumber } from "../lib/data";
 import { runningVersion } from "../lib/appUpdates";
 
+import { MISSION_MILES } from "../lib/pledges";
 /**
  * Account: sign out, and delete the account (Apple App Review 5.1.1(v)
  * requires deletion inside the app). Deletion calls the same delete-account
@@ -216,8 +217,8 @@ export default function Profile() {
                 />
               ))}
               <Row
-                label={`Walk ${walkNumber(walker)} · ${(walker?.miles_walked || 0).toFixed(1)} of ${walker?.goal_miles || 15} mi${hero ? ` for ${heroFullName(hero)}` : ""}`}
-                sub={walker?.current_walk_completed_at ? "Complete" : (walker?.miles_walked || 0) >= (walker?.goal_miles || 15) ? "15 miles walked · press Complete on Today" : "Walking now"}
+                label={`Walk ${walkNumber(walker)} · ${(walker?.miles_walked || 0).toFixed(1)} of ${walker?.goal_miles || MISSION_MILES} mi${hero ? ` for ${heroFullName(hero)}` : ""}`}
+                sub={walker?.current_walk_completed_at ? "Complete" : (walker?.miles_walked || 0) >= (walker?.goal_miles || MISSION_MILES) ? "3 miles walked · press Complete on Today" : "Walking now"}
               />
             </View>
           </>

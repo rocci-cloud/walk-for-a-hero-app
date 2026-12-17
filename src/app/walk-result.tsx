@@ -167,7 +167,7 @@ export default function WalkResult() {
 
         {left <= 0 && walker ? (
           <>
-            {/* 15 miles reached: Complete (on Today) charges the backers; Walk again only after that. */}
+            {/* 3 miles reached: Complete (on Today) charges the backers; Walk again only after that. */}
             {walker.current_walk_completed_at ? (
               <Pill label="Walk again for a hero" icon="arrow" onPress={() => router.replace("/walk-again")} style={{ marginTop: 22 }} />
             ) : (

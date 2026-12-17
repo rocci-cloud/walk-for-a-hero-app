@@ -1,0 +1,27 @@
+# Over-the-air update to the STORE apps (the "production" channel).
+# Runs on a push to any ota/* branch. runtimeVersion "fingerprint" means each
+# store binary only takes an update built from code with the same native
+# layer, so a branch cut from release (1.0.4) reaches 1.0.4 installs and a
+# branch cut from main (1.0.1) reaches 1.0.1 installs; nothing else changes.
+# Added 2026-12-17 for the short-term 3-mile walk (Baker); reused to go back to 15.
+name: Update store apps (production)
+
+on:
+  push:
+    branches: ['ota/*']
+
+jobs:
+  update_ios:
+    name: Publish update (iOS)
+    type: update
+    environment: production
+    params:
+      channel: production
+      platform: ios
+  update_android:
+    name: Publish update (Android)
+    type: update
+    environment: production
+    params:
+      channel: production
+      platform: android

@@ -59,7 +59,7 @@ export default function Invite() {
         </Text>
 
         <Pill label="Send message" icon="arrow" onPress={send} style={{ marginTop: 22 }} />
-        <Text style={styles.body}>Backers pledge by card on your page. They’re charged automatically when you complete your 15 miles. You never handle money.</Text>
+        <Text style={styles.body}>Backers pledge by card on your page. They’re charged automatically when you complete your 3 miles. You never handle money.</Text>
       </ScrollView>
     </SafeAreaView>
   );
