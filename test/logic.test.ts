@@ -286,13 +286,14 @@ test("firstName still skips the rank if one is left in the name", () => {
    charged. They had no tests until 2026-10-15. */
 
 test("a plain pledge charges per mile walked", () => {
-  assert.equal(backerCurrentCharge({ pledge_per_mile: 5 }, 10), 50);
-  assert.equal(backerCurrentCharge({ pledge_per_mile: 2.5 }, 15), 37.5);
+  // Relative to MISSION_MILES (3 for testing since 2026-12-17, normally 15).
+  assert.equal(backerCurrentCharge({ pledge_per_mile: 5 }, MISSION_MILES - 1), 5 * (MISSION_MILES - 1));
+  assert.equal(backerCurrentCharge({ pledge_per_mile: 2.5 }, MISSION_MILES), 2.5 * MISSION_MILES);
 });
 
 test("miles beyond the mission are not charged without a cap", () => {
   // 20 miles walked, no cap: the backer agreed to 15 miles, not 20.
-  assert.equal(backerCurrentCharge({ pledge_per_mile: 5 }, 20), 75);
+  assert.equal(backerCurrentCharge({ pledge_per_mile: 5 }, 20), 5 * MISSION_MILES);
 });
 
 test("a cap lets a backer opt in past 15 miles, and still stops them", () => {
@@ -336,17 +337,17 @@ test("final_miles of 0 still counts as settled", () => {
 /* ── Milestones ───────────────────────────────────────────────────────── */
 
 test("a walk that crosses 5 miles marks it", () => {
-  assert.equal(milestoneCrossed(3.2, 5.6), 5);
-  assert.equal(milestoneCrossed(4.99, 5), 5);
+  assert.equal(milestoneCrossed(3.2, 5.6, 15), 5);
+  assert.equal(milestoneCrossed(4.99, 5, 15), 5);
 });
 
 test("a milestone is only marked on the walk that crosses it", () => {
-  assert.equal(milestoneCrossed(5.1, 7.0), null);   // already past 5
-  assert.equal(milestoneCrossed(0, 4.9), null);     // not there yet
+  assert.equal(milestoneCrossed(5.1, 7.0, 15), null);   // already past 5
+  assert.equal(milestoneCrossed(0, 4.9, 15), null);     // not there yet
 });
 
 test("a walk crossing both 5 and 10 marks the higher one", () => {
-  assert.equal(milestoneCrossed(2, 11), 10);
+  assert.equal(milestoneCrossed(2, 11, 15), 10);
 });
 
 test("a milestone at or past the goal is skipped", () => {
@@ -358,9 +359,9 @@ test("a milestone at or past the goal is skipped", () => {
 });
 
 test("a walk that goes nowhere marks nothing", () => {
-  assert.equal(milestoneCrossed(5, 5), null);
-  assert.equal(milestoneCrossed(7, 6), null);       // never go backwards
-  assert.equal(milestoneCrossed(NaN as any, 6), 5); // junk before = treated as 0
+  assert.equal(milestoneCrossed(5, 5, 15), null);
+  assert.equal(milestoneCrossed(7, 6, 15), null);       // never go backwards
+  assert.equal(milestoneCrossed(NaN as any, 6, 15), 5); // junk before = treated as 0
 });
 
 test("the milestones are the ones the copy promises", () => {

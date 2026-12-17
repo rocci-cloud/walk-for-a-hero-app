@@ -231,7 +231,7 @@ export default function Welcome() {
           <Text style={[styles.sheetEyebrow, { marginTop: 30 }]}>HOW IT WORKS</Text>
           <View style={[styles.steps, shadow.card]}>
             {[
-              ["Walk 15 miles", "At your own pace, tracked by GPS."],
+              ["Walk 3 miles", "At your own pace, tracked by GPS."],
               ["Rally your backers", "Friends and family pledge per mile."],
               ["A veteran stands again", "Pledges fund an FDA-cleared exoskeleton."],
             ].map(([t, s], i) => (
