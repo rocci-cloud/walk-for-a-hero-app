@@ -5,6 +5,7 @@ import { router } from "expo-router";
 import { colors, fonts, radius, shadow, type } from "../theme";
 import { curve, prefersReducedMotion, tap } from "./motion";
 
+import { MISSION_MILES } from "../lib/pledges";
 export const emblem = require("../../assets/brand/emblem.png");
 
 /**
@@ -90,7 +91,7 @@ export function Eyebrow({ children, color = colors.muted, style }: { children: R
  * 15 squares, one per mile: red = walked, part-filled = in progress, blue
  * star = the finish. Walked squares fill in one after another on mount.
  */
-export function MileLedger({ miles, goal = 15 }: { miles: number; goal?: number }) {
+export function MileLedger({ miles, goal = MISSION_MILES }: { miles: number; goal?: number }) {
   const cells = Array.from({ length: goal }, (_, i) => Math.max(0, Math.min(1, miles - i)));
   const [anim] = useState(() => cells.map(() => new Animated.Value(prefersReducedMotion() ? 1 : 0)));
   useEffect(() => {

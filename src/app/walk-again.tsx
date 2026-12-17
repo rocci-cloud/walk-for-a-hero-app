@@ -21,6 +21,7 @@ import {
 } from "../lib/data";
 import { colors, fonts, shadow } from "../theme";
 
+import { MISSION_MILES } from "../lib/pledges";
 /**
  * Walk again (Baker, 2026-09-28). Reached from Today and the walk result once
  * the walker has finished their 15 miles.
@@ -45,7 +46,7 @@ export default function WalkAgain() {
   // Captured on open: after the start, `walker` is the NEW walk.
   const [snap] = useState(() => ({
     miles: walker?.miles_walked || 0,
-    goal: walker?.goal_miles || 15,
+    goal: walker?.goal_miles || MISSION_MILES,
     number: walkNumber(walker),
     heroName: currentHero?.name || walker?.hero_supported_name || "your hero",
     heroId: currentHero?.id || walker?.hero_supported_id || "",

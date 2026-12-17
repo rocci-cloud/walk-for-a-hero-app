@@ -12,7 +12,7 @@
  */
 
 /** The mission, as the website defines it (src/lib/portal.js on the site). */
-export const MISSION_MILES = 15;
+export const MISSION_MILES = 3; // 2026-12-17 (Baker): 3 for quicker test results; going back to 15
 
 /** A single pledge can never be more than this per mile. */
 export const MAX_PLEDGE_PER_MILE = 100;

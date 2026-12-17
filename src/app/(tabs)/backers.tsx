@@ -61,7 +61,7 @@ export default function Backers() {
             </View>
           </View>
           {p.count > 0 && (
-            <Text style={[styles.sub, { marginTop: 8 }]}>If you finish all 15 miles: {money(p.pledgedAtFinish)} pledged.</Text>
+            <Text style={[styles.sub, { marginTop: 8 }]}>If you finish all 3 miles: {money(p.pledgedAtFinish)} pledged.</Text>
           )}
         </Card>
         </Rise>
@@ -70,7 +70,7 @@ export default function Backers() {
           <View style={styles.empty}>
             <Text style={styles.emptyTitle}>Every backer multiplies your miles.</Text>
             <Text style={styles.emptyBody}>
-              Send your link. Backers pledge per mile or a set amount by card on walkforahero.com. Their cards are charged only when you complete your 15 miles.
+              Send your link. Backers pledge per mile or a set amount by card on walkforahero.com. Their cards are charged only when you complete your 3 miles.
             </Text>
             <Pill label="Invite a backer" icon="arrow" onPress={() => router.push("/invite")} style={{ marginTop: 16 }} />
           </View>
