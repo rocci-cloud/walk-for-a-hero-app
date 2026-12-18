@@ -13,10 +13,10 @@ on:
 
 jobs:
   submit_ios:
-    name: Submit iOS build 1.0.1 (7)
+    name: Submit iOS build 1.1.0 (14)
     type: submit
     env:
       EXPO_DEBUG: "1"
     params:
-      build_id: a219db15-2b19-4aee-9e03-018e0ef53dcb
+      build_id: 5f69bdb6-24ba-4de6-b96d-dc2281d4a3d7
       profile: production
